@@ -1,0 +1,9 @@
+{
+  "name": "StartingEquipmentOverhaul",
+  "version": "0.7.0",
+  "author": "Vertical Delta aka coolGuy",
+  "description": "Replaces the Black Market Headstart with an adjustable Additional Starting Equipment option in Customize Difficulty: random infantry gear or Spare Parts, with per-difficulty defaults.",
+  "depends": [
+    "Jiangyu >= 1.4.11"
+  ]
+}
