@@ -13,7 +13,7 @@ using UnityEngine.UIElements;
 using Log = Jiangyu.Sdk.Log;
 using Tooltip = Jiangyu.Game.Ui.Components.Tooltip;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>
 /// Adds the Additional Starting Equipment block to the New Game screen's custom-difficulty

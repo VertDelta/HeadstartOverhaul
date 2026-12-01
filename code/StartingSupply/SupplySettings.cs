@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>What the Additional Starting Equipment option hands out.</summary>
 public enum SupplyMode

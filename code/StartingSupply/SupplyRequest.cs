@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Il2CppMenace.Items;
 using Il2CppMenace.Strategy;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>
 /// One item the random picker may choose, priced as the Black Market would sell it. The game's

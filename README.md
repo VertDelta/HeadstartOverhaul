@@ -1,4 +1,4 @@
-# Starting Equipment Overhaul
+# Headstart Overhaul
 
 A MENACE mod that replaces the Black Market Headstart with an adjustable **Additional Starting Equipment** option in the New Game screen's Customize Difficulty settings.
 
@@ -45,7 +45,7 @@ The rows below appear in the Customize Difficulty section, above the Black Marke
 
 1. Install MelonLoader and the Jiangyu loader.
 2. Download the mod from Nexus Mods.
-3. Extract the `StartingEquipmentOverhaul` folder into `<MENACE install>/Mods/`.
+3. Extract the `HeadstartOverhaul` folder into `<MENACE install>/Mods/`.
 4. Start a new game, tick **Customize Difficulty**, and set the options in the new block above the Black Market settings.
 
 To uninstall, delete the folder. Campaigns you've already started keep the equipment they were given.
@@ -71,7 +71,7 @@ Open the mod folder in Jiangyu Studio and compile, or run `jiangyu compile` in t
 
 ## Feedback
 
-Bug reports and suggestions are welcome, either through [GitHub issues](https://github.com/VertDelta/StartingEquipmentOverhaul/issues). For a bug report, include your game log (`<MENACE install>/MelonLoader/Latest.log`) and the options you started with.
+Bug reports and suggestions are welcome, either through [GitHub issues](https://github.com/VertDelta/HeadstartOverhaul/issues). For a bug report, include your game log (`<MENACE install>/MelonLoader/Latest.log`) and the options you started with.
 
 ## Credits
 

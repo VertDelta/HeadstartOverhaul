@@ -3,7 +3,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Il2CppMenace.Items;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>
 /// Chooses the random starting equipment. Yours to write.

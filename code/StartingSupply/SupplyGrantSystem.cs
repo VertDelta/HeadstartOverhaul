@@ -11,7 +11,7 @@ using Jiangyu.Sdk;
 using UnityEngine;
 using Log = Jiangyu.Sdk.Log;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>
 /// Adds the Starting Supply items to the new campaign. Runs just before the game creates

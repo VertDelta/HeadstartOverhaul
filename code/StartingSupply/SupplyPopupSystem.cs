@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 using Log = Jiangyu.Sdk.Log;
 using TextButton = Jiangyu.Game.Ui.Components.TextButton;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>
 /// Tells the player what the Starting Supply gave them: a pop-up once the starting leaders

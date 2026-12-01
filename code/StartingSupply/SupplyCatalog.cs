@@ -5,7 +5,7 @@ using Il2CppMenace.Items;
 using Il2CppMenace.Tools;
 using Log = Jiangyu.Sdk.Log;
 
-namespace StartingEquipmentOverhaul.StartingSupply;
+namespace HeadstartOverhaul.StartingSupply;
 
 /// <summary>
 /// Read-only helpers over the game's templates, for the starting-supply code and for
