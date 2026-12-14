@@ -78,7 +78,7 @@ public sealed class NewGameMenuSystem : JiangyuSystem
         var modeLabels = new[]
         {
             Locale.Text("menu.equipment_type.random", "Random Equipment"),
-            Locale.Text("menu.equipment_type.spare_parts", "Spare Parts"),
+            Locale.Text("menu.equipment_type.barter_goods", "Barter Goods"),
         };
         _mode = new LabeledDropdown("- " + Locale.Text("menu.equipment_type", "Type"), new Il2CppStringArray(modeLabels), (int)SupplyMode.RandomEquipment, true);
         _value = new LabeledIntSlider(
@@ -93,14 +93,14 @@ public sealed class NewGameMenuSystem : JiangyuSystem
 
         AttachTooltip(_enabled, "seo-equipment",
             Locale.Text("tooltip.equipment.heading", "Additional Starting Equipment"),
-            Locale.Text("tooltip.equipment", "Start the campaign with extra randomized equipment or Spare Parts. Does not replace the default equipment provided by the base game."));
+            Locale.Text("tooltip.equipment", "Start the campaign with extra randomized equipment or barter goods. Does not replace the default equipment provided by the base game."));
         AttachTooltip(_mode, "seo-equipment-type",
             Locale.Text("tooltip.equipment_type.heading", "Type"),
             Locale.Text("tooltip.equipment_type.random", "Random Equipment: a random selection of equipment worth up to the Trade Value."),
-            Locale.Text("tooltip.equipment_type.spare_parts", "Spare Parts: Spare Parts worth the Trade Value, for directly bartering at the Black Market."));
+            Locale.Text("tooltip.equipment_type.barter_goods", "Barter Goods: Weapon Parts and Spare Parts worth the Trade Value, for bartering at the Black Market. Weapon Parts are given first, and any remainder is paid in Spare Parts."));
         AttachTooltip(_value, "seo-equipment-value",
             Locale.Text("tooltip.equipment_value.heading", "Trade Value"),
-            Locale.Text("tooltip.equipment_value", "The total trade value of the additional starting equipment priced by the Black Market. Defaults: 180 on Normal, 120 on Challenging, 60 on Expert."));
+            Locale.Text("tooltip.equipment_value", "The total trade value of the additional starting equipment priced by the Black Market. Default: 100 on every difficulty."));
         AttachTooltip(_reveal, "seo-equipment-reveal",
             Locale.Text("tooltip.equipment_reveal.heading", "Reveal Early"),
             Locale.Text("tooltip.equipment_reveal", "Reveal your random equipment before you pick your initial leaders. Only available with Random Equipment."));
@@ -293,7 +293,7 @@ public sealed class NewGameMenuSystem : JiangyuSystem
     }
 
     // Type and Trade Value follow the main toggle. Reveal Early also needs Random Equipment: it exists
-    // so players can tailor their leader picks to random pulls, which Spare Parts never are.
+    // so players can tailor their leader picks to random pulls, which Barter Goods never are.
     private void UpdateDependentRows()
     {
         var on = _enabled != null && _enabled.GetValue();
@@ -301,7 +301,7 @@ public sealed class NewGameMenuSystem : JiangyuSystem
         _value?.SetEnabled(on);
         _reveal?.SetEnabled(on && IsRandomMode());
 
-        // Spare Parts cannot be revealed early, so clear the tick rather than leave a greyed-out
+        // Barter Goods cannot be revealed early, so clear the tick rather than leave a greyed-out
         // checked box that reads as if it still applies.
         if (!IsRandomMode() && _reveal != null && _reveal.GetValue())
             _reveal.SetValue(false);

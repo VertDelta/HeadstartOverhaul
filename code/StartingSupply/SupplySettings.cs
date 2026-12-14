@@ -6,7 +6,8 @@ namespace HeadstartOverhaul.StartingSupply;
 public enum SupplyMode
 {
     RandomEquipment = 0,
-    SpareParts = 1,
+    /// <summary>Weapon Parts first, then Spare Parts for the remainder.</summary>
+    BarterGoods = 1,
 }
 
 /// <summary>Fixed rules and defaults for the Additional Starting Equipment option.</summary>
@@ -22,14 +23,25 @@ public static class SupplySettings
 
     public const string SparePartsId = "commodity.spare_parts";
 
-    /// <summary>Used when the selected difficulty is not one of the three vanilla ones.</summary>
-    public const int FallbackDefault = 120;
+    /// <summary>
+    /// The Weapon Parts barter item: handed out before Spare Parts in Barter Goods and in the
+    /// Random Equipment leftovers. Despite the "rogue_army_trash" id, this is the Weapon Parts the
+    /// vanilla v0.8.1 start grants (confirmed in game by its description).
+    /// </summary>
+    public const string WeaponPartsId = "commodity.rogue_army_trash_weapon_parts";
 
+    /// <summary>Trade value of one Weapon Parts unit. Fixed by design, like <see cref="Step"/> for Spare Parts.</summary>
+    public const int WeaponPartsValue = 25;
+
+    /// <summary>Used when the selected difficulty is not one of the three vanilla ones.</summary>
+    public const int FallbackDefault = 100;
+
+    // 100 on every difficulty, in line with the vanilla v0.8.1 starting Weapon Parts (worth 100 at the Black Market).
     private static readonly Dictionary<string, int> Defaults = new()
     {
-        ["global_difficulty.normal"] = 180,
-        ["global_difficulty.challenging"] = 120,
-        ["global_difficulty.expert"] = 60,
+        ["global_difficulty.normal"] = 100,
+        ["global_difficulty.challenging"] = 100,
+        ["global_difficulty.expert"] = 100,
     };
 
     /// <summary>Default amount (trade value) for a difficulty template id.</summary>

@@ -23,7 +23,7 @@ public sealed class SupplyGrantSystem : JiangyuSystem
 {
     public override void OnInit()
     {
-        Context.Patches.Prefix("Il2CppMenace.States.StrategyState", "CreateNewGame", 6, OnCreateNewGame);
+        Context.Patches.Prefix("Il2CppMenace.States.StrategyState", "CreateNewGame", OnCreateNewGame);
     }
 
     private void OnCreateNewGame(PatchInfo info)
@@ -45,9 +45,9 @@ public sealed class SupplyGrantSystem : JiangyuSystem
             ? System.Random.Shared.Next()
             : info.Args.Count > 0 && info.Args[0] is int s ? s : Environment.TickCount;
         List<BaseItemTemplate> items;
-        if (pending.Mode == SupplyMode.SpareParts)
+        if (pending.Mode == SupplyMode.BarterGoods)
         {
-            items = SpareParts(pending.Value);
+            items = SupplyCatalog.BarterGoods(pending.Value);
         }
         else
         {
@@ -81,19 +81,8 @@ public sealed class SupplyGrantSystem : JiangyuSystem
         Context.Coroutines.Start(PersistWhenCampaignReady());
     }
 
-    private static List<BaseItemTemplate> SpareParts(int value)
-    {
-        var spareParts = SupplyCatalog.Get(SupplySettings.SparePartsId);
-        if (spareParts == null)
-        {
-            Log.Warn($"[supply] '{SupplySettings.SparePartsId}' not found; nothing granted");
-            return new List<BaseItemTemplate>();
-        }
-        return Enumerable.Repeat(spareParts, value / SupplySettings.Step).ToList();
-    }
-
     // Candidates are priced at Black Market prices (base trade value x the game's merchant
-    // multiplier), so the budget buys what the same amount of Spare Parts would at the market.
+    // multiplier), so the budget buys what the same amount of barter goods would at the market.
     // Items the difficulty already starts the player with are left out, for variety.
     private static List<BaseItemTemplate> RandomEquipment(int budget, GlobalDifficulty difficulty, int seed, float merchantMultiplier)
     {

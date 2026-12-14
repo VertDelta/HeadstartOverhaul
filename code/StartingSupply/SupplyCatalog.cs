@@ -93,12 +93,47 @@ public static class SupplyCatalog
         (int)System.Math.Round(TradeValue(item) * merchantMultiplier, MidpointRounding.AwayFromZero);
 
     /// <summary>
-    /// What an item counts for against the starting budget: Spare Parts are worth
-    /// <see cref="SupplySettings.Step"/> each (as in the Spare Parts mode); everything else is
-    /// valued at its <see cref="MarketPrice"/>.
+    /// What an item counts for against the starting budget: Weapon Parts are worth
+    /// <see cref="SupplySettings.WeaponPartsValue"/> and Spare Parts <see cref="SupplySettings.Step"/>
+    /// each (as in Barter Goods); everything else is valued at its <see cref="MarketPrice"/>.
     /// </summary>
-    public static int BudgetValue(BaseItemTemplate item, float merchantMultiplier) =>
-        Id(item) == SupplySettings.SparePartsId ? SupplySettings.Step : MarketPrice(item, merchantMultiplier);
+    public static int BudgetValue(BaseItemTemplate item, float merchantMultiplier) => Id(item) switch
+    {
+        SupplySettings.WeaponPartsId => SupplySettings.WeaponPartsValue,
+        SupplySettings.SparePartsId => SupplySettings.Step,
+        _ => MarketPrice(item, merchantMultiplier),
+    };
+
+    /// <summary>
+    /// Barter goods worth <paramref name="value"/>: as many Weapon Parts as fit, then Spare Parts for
+    /// the remainder. If Weapon Parts can't be found, the whole value is paid in Spare Parts.
+    /// Used by the Barter Goods mode and for the Random Equipment leftovers.
+    /// </summary>
+    public static List<BaseItemTemplate> BarterGoods(int value)
+    {
+        var result = new List<BaseItemTemplate>();
+        if (value <= 0)
+            return result;
+
+        var weaponParts = Get(SupplySettings.WeaponPartsId);
+        if (weaponParts != null)
+        {
+            var count = value / SupplySettings.WeaponPartsValue;
+            result.AddRange(Enumerable.Repeat(weaponParts, count));
+            value -= count * SupplySettings.WeaponPartsValue;
+        }
+        else
+        {
+            Log.Warn($"[supply] '{SupplySettings.WeaponPartsId}' not found; paying in Spare Parts only");
+        }
+
+        var spareParts = Get(SupplySettings.SparePartsId);
+        if (spareParts != null)
+            result.AddRange(Enumerable.Repeat(spareParts, value / SupplySettings.Step));
+        else
+            Log.Warn($"[supply] '{SupplySettings.SparePartsId}' not found; {value} trade value not granted");
+        return result;
+    }
 
     /// <summary>
     /// The campaign's merchant multiplier, from the game's own

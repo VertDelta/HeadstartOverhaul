@@ -14,12 +14,14 @@ namespace HeadstartOverhaul.StartingSupply;
 ///   (base trade value x the game's merchant multiplier, normally 4).
 /// - Return the items to add to the starting inventory (<c>candidate.Item</c>). Repeat an item to grant several copies.
 /// - Keep the total of their <c>TradeValue</c> at or under <c>request.Budget</c>; the caller logs a warning when it is over.
-///   Spare Parts (<c>SupplySettings.SparePartsId</c>) count as <c>SupplySettings.Step</c> (5) each, as in the Spare Parts mode.
+///   Barter goods count as in the Barter Goods mode: Weapon Parts (<c>SupplySettings.WeaponPartsId</c>) 25 each,
+///   Spare Parts (<c>SupplySettings.SparePartsId</c>) <c>SupplySettings.Step</c> (5) each.
 /// - Use <c>request.Rng</c> for every random choice, so a fixed campaign seed reproduces the pull.
 /// - Pure logic only: no UI, hooks or game-state changes. The caller adds the items to the campaign.
 ///
 /// Helpers: <see cref="SupplyCatalog.Id"/>, <see cref="SupplyCatalog.Get"/>, <see cref="SupplyCatalog.All{T}"/>,
-/// <see cref="SupplyCatalog.BudgetValue"/> (what an item counts for against the budget: market price, Spare Parts 5).
+/// <see cref="SupplyCatalog.BudgetValue"/> (what an item counts for against the budget: market price, Weapon Parts 25, Spare Parts 5),
+/// <see cref="SupplyCatalog.BarterGoods"/> (barter goods worth a given value).
 /// </summary>
 public static class RandomSupplyPicker
 {
@@ -55,10 +57,8 @@ public static class RandomSupplyPicker
             budget -= pick.TradeValue;
         }
 
-        // Spend what is left on Spare Parts.
-        var spareParts = SupplyCatalog.Get(SupplySettings.SparePartsId);
-        if (spareParts != null)
-            result.AddRange(Enumerable.Repeat(spareParts, budget / SupplySettings.Step));
+        // Spend what is left on barter goods: Weapon Parts first, then Spare Parts, as in Barter Goods.
+        result.AddRange(SupplyCatalog.BarterGoods(budget));
 
         return result;
 
