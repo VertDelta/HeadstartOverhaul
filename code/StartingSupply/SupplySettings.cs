@@ -17,7 +17,7 @@ public static class SupplySettings
     public const int Step = 5;
 
     /// <summary>Highest selectable amount, in trade value.</summary>
-    public const int MaxValue = 500;
+    public const int MaxValue = 1000;
 
     public const int MaxSteps = MaxValue / Step;
 

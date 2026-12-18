@@ -195,7 +195,7 @@ public sealed class NewGameMenuSystem : JiangyuSystem
     // Make sure the rows exist on this window: Jiangyu first, a direct insert if the injection did not land.
     private void EnsureRows(NewGameWindow window)
     {
-        var container = window.m_SettingsContainer;
+        var container = SettingsContainer(window);
         if (container == null || HasGroup(container))
             return;
 
@@ -212,7 +212,7 @@ public sealed class NewGameMenuSystem : JiangyuSystem
     // and join the custom-settings list so the block hides and shows with Customize Difficulty.
     private void Attach(NewGameWindow window, VisualElement group)
     {
-        var container = window.m_SettingsContainer;
+        var container = SettingsContainer(window);
         var headstart = window.m_BlackMarketHeadstartToggle;
         var custom = window.m_CustomDifficultySettings;
         if (container == null)
@@ -347,6 +347,12 @@ public sealed class NewGameMenuSystem : JiangyuSystem
             return false;
         }
     }
+
+    // The scroll container holding the settings rows: the element named SettingsContainer in the
+    // window's UXML, the same one the injection targets. MENACE v0.8.2 removed the window's own
+    // m_SettingsContainer field, so it is looked up by name.
+    private static VisualElement SettingsContainer(NewGameWindow window) =>
+        window == null ? null : UI.Find(window, UiSelector.Name("SettingsContainer"));
 
     private static bool HasGroup(VisualElement container)
     {

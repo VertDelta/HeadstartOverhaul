@@ -2,7 +2,7 @@
 
 A MENACE mod that replaces the Black Market Headstart with an adjustable **Additional Starting Equipment** option in the New Game screen's Customize Difficulty settings.
 
-**Status:** beta (0.8.0). Feedback is welcome.
+**Status:** beta (0.8.1). Feedback is welcome.
 
 ## What problem does this mod solve?
 
@@ -20,7 +20,7 @@ The rows below appear in the Customize Difficulty section, above the Black Marke
 |---|---|---|
 | **Additional Starting Equipment** | Turns the mod on | Off |
 | **Type** | **Random Equipment**: a random selection of infantry gear. **Barter Goods**: Weapon Parts, then Spare Parts for the remainder, to barter with at the Black Market. | Random Equipment |
-| **Trade Value** | How much to grant, from 0 to 500 in steps of 5, priced as the Black Market sells it. | 100 on every difficulty |
+| **Trade Value** | How much to grant, from 0 to 1000 in steps of 5, priced as the Black Market sells it. | 100 on every difficulty |
 | **Reveal Early** | Shows your random equipment in the leader-pick screen, so you have the option to tailor your initial SL picks based on what you were rewarded. Random Equipment only. | Off |
 
 - A pop-up shows what you received after you pick your starting leaders, or in the leader-pick screen when Reveal Early is ticked.
@@ -37,7 +37,7 @@ The rows below appear in the Customize Difficulty section, above the Black Marke
 
 ## Requirements
 
-- MENACE v0.8.1 or later (tested on v0.8.1)
+- MENACE v0.8.1 or later (tested on v0.8.2)
 - [MelonLoader](https://github.com/LavaGang/MelonLoader) 0.7.3 or later
 - [Jiangyu](https://github.com/antistrategie/jiangyu) 1.4.11 or later
 

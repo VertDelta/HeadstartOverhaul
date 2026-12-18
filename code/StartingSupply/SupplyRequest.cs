@@ -50,7 +50,7 @@ public sealed class SupplyRequest
 
     /// <summary>
     /// Spending power, in Black Market prices: compare it with <see cref="SupplyCandidate.TradeValue"/>.
-    /// Always a multiple of 5, from 5 to 500, so it buys what the same amount of barter goods would.
+    /// Always a multiple of 5, from 5 to <see cref="SupplySettings.MaxValue"/> (1000), so it buys what the same amount of barter goods would.
     /// </summary>
     public int Budget { get; }
 
